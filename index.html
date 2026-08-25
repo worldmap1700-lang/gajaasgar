@@ -3,381 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAJAASGAR — Next-Generation Software & Systems</title>
+    <title>GAJAASGAR Software Hub</title>
     <style>
-        :root {
-            --bg-color: #f5f5f7;
-            --nav-bg: rgba(255, 255, 255, 0.85);
-            --text-color: #1d1d1f;
-            --accent-color: #0066cc;
-            --accent-hover: #0077ed;
-            --card-bg: #ffffff;
-            --border-color: #d2d2d7;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-            --transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-font-smoothing: antialiased;
         }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+            padding: 20px;
         }
-
-        /* Apple/Microsoft style glassmorphism navigation */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 52px;
-            background-color: var(--nav-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 40px;
-            z-index: 1000;
-        }
-
-        .nav-logo {
-            font-weight: 700;
-            font-size: 1.15rem;
-            letter-spacing: 1.5px;
-            color: #1d1d1f;
-            text-decoration: none;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-        }
-
-        .nav-item {
-            position: relative;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: #424245;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: none;
-            border: none;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--accent-color);
-        }
-
-        /* Dropdown menu for Products */
-        .dropdown-menu {
-            position: absolute;
-            top: calc(100% + 16px);
-            left: 50%;
-            transform: translateX(-50%) translateY(10px);
-            background: var(--card-bg);
-            border-radius: 14px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            width: 320px;
-            padding: 16px;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 1001;
-        }
-
-        .nav-item.dropdown:hover .dropdown-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .dropdown-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: var(--text-color);
-            transition: background 0.2s;
-        }
-
-        .dropdown-item:hover {
-            background-color: #f2f2f7;
-        }
-
-        .dropdown-icon {
-            width: 36px;
-            height: 36px;
-            background: #eef2ff;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            color: var(--accent-color);
-        }
-
-        .dropdown-info h4 {
-            font-size: 0.92rem;
-            font-weight: 600;
-        }
-
-        .dropdown-info p {
-            font-size: 0.78rem;
-            color: #86868b;
-        }
-
-        /* Main Hero Section */
-        .hero {
-            padding: 140px 20px 80px;
-            text-align: center;
-            max-width: 1200px;
+        .container {
+            max-width: 900px;
             margin: 0 auto;
         }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            letter-spacing: -0.015em;
-            margin-bottom: 16px;
-            background: linear-gradient(135deg, #1d1d1f 0%, #434343 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: #86868b;
-            max-width: 650px;
-            margin: 0 auto 40px;
-            line-height: 1.5;
-        }
-
-        /* Products Grid */
-        .products-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px 100px;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: 32px;
+        .header {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            padding: 30px;
+            border-radius: 16px;
             text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid #475569;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
         }
-
-        .products-grid {
+        .header h1 {
+            font-size: 28px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 30px;
+            grid-template-columns: 1fr;
+            gap: 20px;
         }
-
-        .product-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 36px 28px;
-            box-shadow: var(--shadow);
-            border: 1px solid rgba(0, 0, 0, 0.04);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #334155;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
         }
-
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: #38bdf8;
         }
-
-        .product-icon-wrap {
-            width: 80px;
-            height: 80px;
-            background: #f0f4ff;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 24px;
-            color: var(--accent-color);
-            transition: var(--transition);
+        .card h2 {
+            font-size: 20px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 10px;
         }
-
-        .product-card:hover .product-icon-wrap {
-            background: var(--accent-color);
+        .card p {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .download-btn {
+            background-color: #0284c7;
             color: #ffffff;
-        }
-
-        .product-card h3 {
-            font-size: 1.35rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .product-card p {
-            font-size: 0.95rem;
-            color: #6e6e73;
-            line-height: 1.5;
-            margin-bottom: 24px;
-            flex-grow: 1;
-        }
-
-        .product-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
             text-decoration: none;
-            background: #f5f5f7;
-            color: var(--accent-color);
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 10px 24px;
-            border-radius: 30px;
-            transition: var(--transition);
+            border-radius: 8px;
+            display: inline-block;
+            transition: background-color 0.2s ease;
         }
-
-        .product-card:hover .product-btn {
-            background: var(--accent-color);
-            color: #ffffff;
+        .download-btn:hover {
+            background-color: #0369a1;
         }
-
-        /* Footer */
-        footer {
-            background: #e8e8ed;
-            padding: 40px 20px;
+        .footer {
             text-align: center;
-            font-size: 0.85rem;
-            color: #6e6e73;
-            border-top: 1px solid var(--border-color);
-        }
-
-        @media (max-width: 768px) {
-            header { padding: 0 20px; }
-            .hero h1 { font-size: 2.5rem; }
-            .hero p { font-size: 1.1rem; }
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 40px;
+            padding-bottom: 20px;
         }
     </style>
 </head>
 <body>
 
-    <!-- Header / Navigation Bar -->
-    <header>
-        <a href="#" class="nav-logo">GAJAASGAR</a>
-        <nav class="nav-links">
-            <div class="nav-item dropdown">
-                <button class="nav-link active">
-                    Products 
-                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="#gajafus" class="dropdown-item">
-                        <div class="dropdown-icon">📦</div>
-                        <div class="dropdown-info">
-                            <h4>GAJAFUS</h4>
-                            <p>Утилита управления пакетами</p>
-                        </div>
-                    </a>
-                    <a href="#gajaos" class="dropdown-item">
-                        <div class="dropdown-icon">💻</div>
-                        <div class="dropdown-info">
-                            <h4>GAJAOS</h4>
-                            <p>Собственная операционная система</p>
-                        </div>
-                    </a>
-                    <a href="#browser" class="dropdown-item">
-                        <div class="dropdown-icon">🌐</div>
-                        <div class="dropdown-info">
-                            <h4>GAJA Browser</h4>
-                            <p>Быстрый фирменный браузер</p>
-                        </div>
-                    </a>
-                    <a href="#gaja11" class="dropdown-item">
-                        <div class="dropdown-icon">⚡</div>
-                        <div class="dropdown-info">
-                            <h4>GAJA 11</h4>
-                            <p>Оптимизированная сборка Windows</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <a href="#ecosystem" class="nav-link">Ecosystem</a>
-            <a href="#about" class="nav-link">About</a>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>GAJAASGAR Ecosystem</h1>
-        <p>Инновационные операционные системы, современные утилиты и передовое программное обеспечение для энтузиастов и профессионалов.</p>
-    </section>
-
-    <!-- Products Showcase Grid -->
-    <section class="products-container" id="ecosystem">
-        <h2 class="section-title">Наши продукты</h2>
-        <div class="products-grid">
-            
-            <!-- GAJAFUS -->
-            <div class="product-card" id="gajafus">
-                <div class="product-icon-wrap">📦</div>
-                <h3>GAJAFUS</h3>
-                <p>Фирменная утилита и менеджер пакетов для удобного развертывания софта и автоматизации задач.</p>
-                <a href="#" class="product-btn">Подробнее</a>
-            </div>
-
-            <!-- GAJAOS -->
-            <div class="product-card" id="gajaos">
-                <div class="product-icon-wrap">💻</div>
-                <h3>GAJAOS</h3>
-                <p>Уникальная собственная операционная система на базе C++ и Qt/QML с поддержкой DEB и EXE.</p>
-                <a href="#" class="product-btn">Подробнее</a>
-            </div>
-
-            <!-- GAJA Browser -->
-            <div class="product-card" id="browser">
-                <div class="product-icon-wrap">🌐</div>
-                <h3>GAJA Browser</h3>
-                <p>Быстрый, легкий и безопасный браузер для комфортного и конфиденциального серфинга в сети.</p>
-                <a href="#" class="product-btn">Подробнее</a>
-            </div>
-
-            <!-- GAJA 11 -->
-            <div class="product-card" id="gaja11">
-                <div class="product-icon-wrap">⚡</div>
-                <h3>GAJA 11</h3>
-                <p>Оптимизированная кастомная сборка на базе Windows 11 LTSC с отключенным дефендером и максимальным FPS.</p>
-                <a href="#" class="product-btn">Подробнее</a>
-            </div>
-
+    <div class="container">
+        <div class="header">
+            <h1>GAJAASGAR Software Hub</h1>
+            <p>Официальный каталог утилит, системных программ и сборщиков экосистемы</p>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 GAJAASGAR Corporation. Все права защищены.</p>
-    </footer>
+        <div class="grid">
+            <!-- Утилита для записи флешек -->
+            <div class="card">
+                <h2>GAJAFUS (USB ISO Flasher)</h2>
+                <p>Фирменная утилита для быстрой и безопасной записи операционных систем и кастомных ISO-образов на флеш-накопители. Написана на Python, оптимизирована под скорость работы и стабильность.</p>
+                <a href="downloads/gajafus_setup.exe" class="download-btn" download>Скачать GAJAFUS (v1.0)</a>
+            </div>
+
+            <!-- Системный сборщик -->
+            <div class="card">
+                <h2>GAJA 11 System Builder</h2>
+                <p>Комплекс утилит для тонкой настройки, модификации и развертывания кастомных сборок Windows и операционных систем семейства GAJAOS. Интеграция твиков и оптимизация производительности.</p>
+                <a href="downloads/gaja_builder_setup.exe" class="download-btn" download>Скачать Builder</a>
+            </div>
+
+            <!-- Фирменный браузер -->
+            <div class="card">
+                <h2>GAJA Browser Core</h2>
+                <p>Быстрый, конфиденциальный и технологичный веб-браузер экосистемы с поддержкой интеграции локальных нейросетей и удобным интерфейсом в стиле Windows 11.</p>
+                <a href="downloads/gaja_browser_setup.exe" class="download-btn" download>Скачать Browser</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 GAJAASGAR Project. Все права защищены.
+        </div>
+    </div>
 
 </body>
 </html>
